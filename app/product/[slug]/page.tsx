@@ -11,7 +11,6 @@ import { ProductGrid } from "@/components/shop/product-grid";
 import { RecordProductView } from "@/components/shop/record-product-view";
 import { RecentlyViewed } from "@/components/shop/recently-viewed";
 import { Badge } from "@/components/ui/badge";
-import { formatGHS } from "@/lib/format";
 import { productJsonLd } from "@/lib/structured-data";
 import { siteConfig } from "@/lib/site-config";
 
@@ -51,7 +50,6 @@ export default async function ProductPage({
     slug: product.slug,
     description: product.description,
     imageUrl: product.image_url,
-    price: product.price,
     isAvailable: product.is_available,
   });
 
@@ -93,10 +91,6 @@ export default async function ProductPage({
             ))}
           </div>
           <h1 className="font-heading text-3xl font-semibold">{product.name}</h1>
-          <p className="text-2xl font-semibold text-forest-700 dark:text-forest-300">
-            {formatGHS(product.price)}{" "}
-            <span className="text-base font-normal text-muted-foreground">/ {product.unit}</span>
-          </p>
           <p className="text-muted-foreground">{product.description}</p>
 
           {product.is_available &&

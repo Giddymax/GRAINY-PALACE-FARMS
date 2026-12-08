@@ -50,7 +50,6 @@ export function productJsonLd(product: {
   slug: string;
   description: string;
   imageUrl: string | null;
-  price: number;
   isAvailable: boolean;
 }) {
   return {
@@ -59,15 +58,6 @@ export function productJsonLd(product: {
     name: product.name,
     description: product.description,
     image: product.imageUrl ? [product.imageUrl] : undefined,
-    offers: {
-      "@type": "Offer",
-      url: `${siteConfig.url}/product/${product.slug}`,
-      priceCurrency: "GHS",
-      price: product.price.toFixed(2),
-      availability: product.isAvailable
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-    },
   };
 }
 

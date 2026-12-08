@@ -7,8 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { Slider } from "@/components/ui/slider";
-import { formatGHS } from "@/lib/format";
 import {
   Select,
   SelectContent,
@@ -21,18 +19,10 @@ import { productTags } from "@/lib/taxonomy";
 
 const sortOptions = [
   { value: "newest", label: "Newest" },
-  { value: "price_asc", label: "Price: Low to High" },
-  { value: "price_desc", label: "Price: High to Low" },
   { value: "name", label: "Name (A–Z)" },
 ];
 
-export function ShopFilters({
-  priceMin = 0,
-  priceMax,
-}: {
-  priceMin?: number;
-  priceMax: number;
-}) {
+export function ShopFilters() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -45,14 +35,6 @@ export function ShopFilters({
   );
   const sort = searchParams.get("sort") ?? "newest";
   const availableOnly = searchParams.get("available") === "1";
-  const priceFrom = Number(searchParams.get("min") ?? priceMin);
-  const priceTo = Number(searchParams.get("max") ?? priceMax);
-  const [priceRange, setPriceRange] = React.useState<[number, number]>([priceFrom, priceTo]);
-
-  React.useEffect(() => {
-    setPriceRange([priceFrom, priceTo]);
-  }, [priceFrom, priceTo]);
-
   function updateParams(mutate: (params: URLSearchParams) => void) {
     const params = new URLSearchParams(searchParams.toString());
     mutate(params);
@@ -103,30 +85,6 @@ export function ShopFilters({
             ))}
           </SelectContent>
         </Select>
-      </div>
-
-      <div>
-        <div className="mb-2 flex items-center justify-between">
-          <Label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Price range
-          </Label>
-          <span className="text-xs text-muted-foreground">
-            {formatGHS(priceRange[0])} – {formatGHS(priceRange[1])}
-          </span>
-        </div>
-        <Slider
-          min={priceMin}
-          max={priceMax}
-          step={Math.max(1, Math.round((priceMax - priceMin) / 100))}
-          value={priceRange}
-          onValueChange={(value) => setPriceRange(value as [number, number])}
-          onValueCommit={(value) =>
-            updateParams((p) => {
-              p.set("min", String(value[0]));
-              p.set("max", String(value[1]));
-            })
-          }
-        />
       </div>
 
       <div>

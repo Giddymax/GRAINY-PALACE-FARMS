@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProductImage } from "@/components/shop/product-image";
 import { useCart } from "@/lib/cart/context";
-import { formatGHS } from "@/lib/format";
 import { buildWhatsAppLink, buildProductOrderMessage } from "@/lib/whatsapp";
 import { useAddedFeedback } from "@/lib/hooks/use-added-feedback";
 import { toast } from "sonner";
@@ -41,7 +40,6 @@ export function ProductCard({ product }: { product: Product }) {
       name: product.name,
       quantity: 1,
       unit: product.unit,
-      price: product.price,
     }),
     contactSettings.whatsapp
   );
@@ -83,9 +81,6 @@ export function ProductCard({ product }: { product: Product }) {
         <Link href={`/product/${product.slug}`} className="font-heading font-semibold leading-snug hover:underline">
           {product.name}
         </Link>
-        <p className="text-sm text-muted-foreground">
-          {formatGHS(product.price)} <span className="text-xs">/ {product.unit}</span>
-        </p>
         <div className="mt-auto flex gap-2 pt-2">
           <Button
             size="sm"

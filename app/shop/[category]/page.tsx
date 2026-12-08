@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCategoryBySlug, categories } from "@/lib/taxonomy";
-import { getProducts, getPriceRange } from "@/lib/data/products";
+import { getProducts } from "@/lib/data/products";
 import { ShopFilters } from "@/components/shop/shop-filters";
 import { ProductGrid } from "@/components/shop/product-grid";
 import { ShopPagination } from "@/components/shop/shop-pagination";
@@ -17,8 +17,6 @@ type SearchParams = {
   sort?: string;
   tags?: string;
   available?: string;
-  min?: string;
-  max?: string;
   page?: string;
 };
 
@@ -52,7 +50,6 @@ export default async function CategoryPage({
   if (!category) notFound();
 
   const sp = await searchParams;
-  const priceRange = await getPriceRange();
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -89,7 +86,7 @@ export default async function CategoryPage({
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
-        <ShopFilters priceMin={Math.floor(priceRange.min)} priceMax={Math.ceil(priceRange.max)} />
+        <ShopFilters />
         <Suspense fallback={<CategoryGridSkeleton />}>
           <CategoryResults categorySlug={slug} params={sp} />
         </Suspense>
@@ -113,8 +110,6 @@ async function CategoryResults({
     search: params.q,
     tags: params.tags?.split(",").filter(Boolean),
     availableOnly: params.available === "1",
-    minPrice: params.min ? Number(params.min) : undefined,
-    maxPrice: params.max ? Number(params.max) : undefined,
     sort: (params.sort as never) ?? "newest",
     page,
     pageSize,

@@ -4,7 +4,6 @@ import * as React from "react";
 import { Check, Minus, Plus, MessageCircle, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart/context";
-import { formatGHS } from "@/lib/format";
 import { buildWhatsAppLink, buildProductOrderMessage } from "@/lib/whatsapp";
 import { useAddedFeedback } from "@/lib/hooks/use-added-feedback";
 import { toast } from "sonner";
@@ -22,7 +21,6 @@ export function ProductDetailActions({ product }: { product: Product }) {
       name: product.name,
       quantity,
       unit: product.unit,
-      price: product.price,
     }),
     contactSettings.whatsapp
   );
@@ -51,10 +49,6 @@ export function ProductDetailActions({ product }: { product: Product }) {
           </button>
         </div>
       </div>
-
-      <p className="text-lg font-semibold">
-        Total: {formatGHS(product.price * quantity)}
-      </p>
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <Button

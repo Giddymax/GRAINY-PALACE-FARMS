@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { getProducts, getPriceRange } from "@/lib/data/products";
+import { getProducts } from "@/lib/data/products";
 import { categories } from "@/lib/taxonomy";
 import { PageHeroImage } from "@/components/layout/page-hero-image";
 import { ShopFilters } from "@/components/shop/shop-filters";
@@ -12,7 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "Browse Grainy Palace Farms' full catalogue: grains, vegetables, livestock, fish, seedlings, processed foods and farm inputs — all with GHS pricing and farm-to-fork traceability.",
+    "Browse Grainy Palace Farms' full catalogue: grains, vegetables, livestock, fish, seedlings, processed foods and farm inputs — with farm-to-fork traceability.",
 };
 
 type ShopSearchParams = {
@@ -21,8 +21,6 @@ type ShopSearchParams = {
   sort?: string;
   tags?: string;
   available?: string;
-  min?: string;
-  max?: string;
   page?: string;
 };
 
@@ -32,7 +30,6 @@ export default async function ShopPage({
   searchParams: Promise<ShopSearchParams>;
 }) {
   const params = await searchParams;
-  const priceRange = await getPriceRange();
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -73,7 +70,7 @@ export default async function ShopPage({
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
-        <ShopFilters priceMin={Math.floor(priceRange.min)} priceMax={Math.ceil(priceRange.max)} />
+        <ShopFilters />
         <Suspense fallback={<ShopGridSkeleton />}>
           <ShopResults params={params} />
         </Suspense>
@@ -90,8 +87,6 @@ async function ShopResults({ params }: { params: ShopSearchParams }) {
     category: params.category,
     tags: params.tags?.split(",").filter(Boolean),
     availableOnly: params.available === "1",
-    minPrice: params.min ? Number(params.min) : undefined,
-    maxPrice: params.max ? Number(params.max) : undefined,
     sort: (params.sort as never) ?? "newest",
     page,
     pageSize,

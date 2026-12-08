@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { getRecentlyViewed, type RecentlyViewedItem } from "@/lib/recently-viewed";
-import { formatGHS } from "@/lib/format";
 
 export function RecentlyViewed({ excludeSlug }: { excludeSlug?: string }) {
   const [items, setItems] = useState<RecentlyViewedItem[]>([]);
@@ -33,9 +32,6 @@ export function RecentlyViewed({ excludeSlug }: { excludeSlug?: string }) {
               )}
             </div>
             <p className="line-clamp-2 text-xs font-medium leading-snug">{item.name}</p>
-            <p className="text-xs text-muted-foreground">
-              {formatGHS(item.price)} / {item.unit}
-            </p>
           </Link>
         ))}
       </div>

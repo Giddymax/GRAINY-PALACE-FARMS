@@ -5,7 +5,7 @@ export type WhatsAppOrderItem = {
   name: string;
   quantity: number;
   unit: string;
-  price: number;
+  price?: number;
 };
 
 function digitsOnly(phone: string) {
@@ -28,14 +28,15 @@ export function buildWhatsAppLink(
 
 /** WhatsApp message for a single product quick-order. */
 export function buildProductOrderMessage(item: WhatsAppOrderItem) {
-  const total = item.price * item.quantity;
+  const priceLines = item.price === undefined
+    ? []
+    : [`Unit price: ${formatGHS(item.price)}`, `*Total: ${formatGHS(item.price * item.quantity)}*`];
   return [
     `Hello Grainy Palace Farms, I'd like to order:`,
     ``,
     `*${item.name}*`,
     `Quantity: ${item.quantity} ${item.unit}`,
-    `Unit price: ${formatGHS(item.price)}`,
-    `*Total: ${formatGHS(total)}*`,
+    ...priceLines,
     ``,
     `Please confirm availability and delivery.`,
   ].join("\n");
