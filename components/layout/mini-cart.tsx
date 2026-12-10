@@ -85,9 +85,6 @@ export function MiniCart() {
                           <X className="size-4" />
                         </button>
                       </div>
-                      <p className="text-xs text-muted-foreground">
-                        {formatGHS(item.price)} / {item.unit}
-                      </p>
                       <div className="mt-1 flex items-center gap-2">
                         <button
                           type="button"

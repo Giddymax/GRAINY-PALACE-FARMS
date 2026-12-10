@@ -142,7 +142,6 @@ export function CheckoutForm({
               <span className="text-muted-foreground">
                 {item.quantity} × {item.name}
               </span>
-              <span>{formatGHS(item.price * item.quantity)}</span>
             </li>
           ))}
         </ul>

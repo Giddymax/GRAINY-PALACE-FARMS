@@ -29,7 +29,7 @@ export default function CartPage() {
 
   const whatsappHref = buildWhatsAppLink(
     buildCartOrderMessage(
-      items.map((i) => ({ name: i.name, quantity: i.quantity, unit: i.unit, price: i.price }))
+      items.map((i) => ({ name: i.name, quantity: i.quantity, unit: i.unit }))
     ),
     contactSettings.whatsapp
   );
@@ -60,9 +60,6 @@ export default function CartPage() {
                   <X className="size-4" />
                 </button>
               </div>
-              <p className="text-sm text-muted-foreground">
-                {formatGHS(item.price)} / {item.unit}
-              </p>
               <div className="mt-1 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <button
@@ -83,7 +80,6 @@ export default function CartPage() {
                     <Plus className="size-3.5" />
                   </button>
                 </div>
-                <p className="font-medium">{formatGHS(item.price * item.quantity)}</p>
               </div>
             </div>
           </li>

@@ -44,19 +44,12 @@ export function buildProductOrderMessage(item: WhatsAppOrderItem) {
 
 /** WhatsApp message summarising a full cart. */
 export function buildCartOrderMessage(items: WhatsAppOrderItem[]) {
-  const lines = items.map(
-    (item) =>
-      `• ${item.name} — ${item.quantity} ${item.unit} x ${formatGHS(
-        item.price
-      )} = ${formatGHS(item.price * item.quantity)}`
-  );
-  const total = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  const lines = items.map((item) => `• ${item.name} — ${item.quantity} ${item.unit}`);
   return [
     `Hello Grainy Palace Farms, I'd like to place this order:`,
     ``,
     ...lines,
     ``,
-    `*Total: ${formatGHS(total)}*`,
     ``,
     `Please confirm availability, delivery zone and payment options.`,
   ].join("\n");
